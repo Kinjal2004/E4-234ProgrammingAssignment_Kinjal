@@ -1,7 +1,7 @@
 name: Build Windows EXE
 
 on:
-  workflow_dispatch:   # lets you run it manually from the Actions tab
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -22,19 +22,20 @@ jobs:
           pip install pyinstaller
 
       - name: Build exe
-        run: pyinstaller --onefile --name NRLFSolver GUI/main.py
+        run: pyinstaller --onefile --name NRLFSolver --paths NR_Solver --add-data "NR_Solver/data;data" GUI/main.py
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: NRLFSolver
-          path: dist/NRLFSolver.exe
-            - name: Smoke test exe
+      - name: Smoke test exe
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath dist\MyApp.exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          $p = Start-Process -FilePath dist\NRLFSolver.exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
           Start-Sleep -Seconds 20
           Write-Host "---- stdout ----"; Get-Content out.txt -ErrorAction SilentlyContinue
           Write-Host "---- stderr ----"; Get-Content err.txt -ErrorAction SilentlyContinue
           if ($p.HasExited) { Write-Error "Exited early with code $($p.ExitCode)"; exit 1 }
           Write-Host "Still running after 20s, startup OK"
           Stop-Process $p
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NRLFSolver
+          path: dist/NRLFSolver.exe
