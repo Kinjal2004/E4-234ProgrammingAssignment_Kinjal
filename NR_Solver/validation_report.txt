@@ -10,7 +10,7 @@ Initialization        | Flat start
 Convergence tolerance | 1.0e-08 pu    
 Maximum iterations    | 20            
 Q-limit enforcement   | Disabled      
-Benchmark repetitions | 5             
+Benchmark repetitions | 10            
 Reference solver      | MATPOWER      
 
 ====================================================================================================
@@ -36,10 +36,10 @@ Active power loss | 13.393272 MW | 13.393272 MW
 [3] PERFORMANCE BENCHMARK
 Performance metric         | Measured value
 ---------------------------+---------------
-Number of timed runs       | 5             
-Average solve time         | 2.0670 ms     
-Standard deviation         | 0.0225 ms     
-Average time per iteration | 0.5168 ms     
+Number of timed runs       | 10            
+Average solve time         | 2.1551 ms     
+Standard deviation         | 0.0166 ms     
+Average time per iteration | 0.5388 ms     
 
 CASE ACCEPTANCE STATUS: PASS
 
@@ -66,10 +66,10 @@ Active power loss | 2.443803 MW  | 2.443803 MW
 [3] PERFORMANCE BENCHMARK
 Performance metric         | Measured value
 ---------------------------+---------------
-Number of timed runs       | 5             
-Average solve time         | 7.1497 ms     
-Standard deviation         | 0.0189 ms     
-Average time per iteration | 2.3832 ms     
+Number of timed runs       | 10            
+Average solve time         | 7.6504 ms     
+Standard deviation         | 0.0908 ms     
+Average time per iteration | 2.5501 ms     
 
 CASE ACCEPTANCE STATUS: PASS
 
@@ -96,10 +96,10 @@ Active power loss | 27.863752 MW | 27.863752 MW
 [3] PERFORMANCE BENCHMARK
 Performance metric         | Measured value
 ---------------------------+---------------
-Number of timed runs       | 5             
-Average solve time         | 36.8960 ms    
-Standard deviation         | 0.2051 ms     
-Average time per iteration | 9.2240 ms     
+Number of timed runs       | 10            
+Average solve time         | 38.8468 ms    
+Standard deviation         | 0.4661 ms     
+Average time per iteration | 9.7117 ms     
 
 CASE ACCEPTANCE STATUS: PASS
 
@@ -127,10 +127,10 @@ Active power loss | 132.862872 MW | 132.862872 MW
 [3] PERFORMANCE BENCHMARK
 Performance metric         | Measured value
 ---------------------------+---------------
-Number of timed runs       | 5             
-Average solve time         | 108.8551 ms   
-Standard deviation         | 0.8564 ms     
-Average time per iteration | 27.2138 ms    
+Number of timed runs       | 10            
+Average solve time         | 113.6501 ms   
+Standard deviation         | 0.5559 ms     
+Average time per iteration | 28.4125 ms    
 
 CASE ACCEPTANCE STATUS: PASS
 
@@ -139,10 +139,10 @@ CASE ACCEPTANCE STATUS: PASS
 ====================================================================================================
 Test case | NR iterations | Average solve time | Result
 ----------+---------------+--------------------+-------
-case14    | 4             | 2.0670 ms          | PASS  
-case30    | 3             | 7.1497 ms          | PASS  
-case57    | 4             | 36.8960 ms         | PASS  
-case118   | 4             | 108.8551 ms        | PASS  
+case14    | 4             | 2.1551 ms          | PASS  
+case30    | 3             | 7.6504 ms          | PASS  
+case57    | 4             | 38.8468 ms         | PASS  
+case118   | 4             | 113.6501 ms        | PASS  
 
 ====================================================================================================
 FINAL ACCEPTANCE STATUS: PASS

@@ -7,7 +7,7 @@ NEWTON-RAPHSON LOAD FLOW RESULTS: CASE14
 Converged       : True
 Iterations      : 4
 Maximum mismatch: 1.030426e-14 pu
-Solve time      : 2.1668 ms
+Solve time      : 2.1677 ms
 Base MVA        : 100.00
 Message         : Converged
 
@@ -89,7 +89,7 @@ NEWTON-RAPHSON LOAD FLOW RESULTS: CASE30
 Converged       : True
 Iterations      : 3
 Maximum mismatch: 9.570010e-10 pu
-Solve time      : 7.2057 ms
+Solve time      : 7.6104 ms
 Base MVA        : 100.00
 Message         : Converged
 
@@ -208,7 +208,7 @@ NEWTON-RAPHSON LOAD FLOW RESULTS: CASE57
 Converged       : True
 Iterations      : 4
 Maximum mismatch: 1.541892e-12 pu
-Solve time      : 37.0812 ms
+Solve time      : 39.0554 ms
 Base MVA        : 100.00
 Message         : Converged
 
@@ -395,7 +395,7 @@ NEWTON-RAPHSON LOAD FLOW RESULTS: CASE118
 Converged       : True
 Iterations      : 4
 Maximum mismatch: 1.147471e-10 pu
-Solve time      : 108.0669 ms
+Solve time      : 112.4965 ms
 Base MVA        : 100.00
 Message         : Converged
 
