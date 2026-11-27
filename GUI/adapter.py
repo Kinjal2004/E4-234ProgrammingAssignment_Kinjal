@@ -38,8 +38,8 @@ def _eng():
     """Import NR solver modules."""
 
     try:
-        models = importlib.import_module(f"{ENGINE_PKG}.models")
-        solver = importlib.import_module(f"{ENGINE_PKG}.solver")
+        from NR_Solver.loadflow import models, solver
+        return models, solver
 
     except ModuleNotFoundError as exc:
         raise ImportError(
@@ -357,8 +357,7 @@ def map_results(net: Network, mp: Mapping, res, settings: StudySettings) -> GuiR
 def worst_mismatch_buses(enet, res, n: int = 3) -> List[int]:
     """Buses with the largest P/Q mismatch at the last iterate (for divergence highlighting)."""
     try:
-        idx_mod = importlib.import_module(f"{ENGINE_PKG}.indexing")
-        pow_mod = importlib.import_module(f"{ENGINE_PKG}.power")
+        from NR_Solver.loadflow import indexing as idx_mod, power as pow_mod
         comp = idx_mod.compile_network(enet)
         vm, va = np.asarray(res.voltage_magnitude), np.asarray(res.voltage_angle_deg)
         order = [comp.index.bus_id_to_idx[int(b)] for b in res.bus_ids]

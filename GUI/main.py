@@ -8,6 +8,22 @@ import os
 import sys
 from pathlib import Path
 
+if "--selftest" in sys.argv:
+    import traceback
+    try:
+        import adapter           # replace with the real name of the file you pasted
+        adapter._eng()            # loads models + solver
+        from NR_Solver.loadflow import indexing, power   # the lazy ones in worst_mismatch_buses
+        # Best: also run a real study on a built-in sample network, e.g.
+        # net = <build or load a small example Network>
+        # res = engine_file.run_study(net, engine_file.StudySettings())
+        # assert res.converged, res.message
+        print("SELFTEST OK")
+        sys.exit(0)
+    except Exception:
+        traceback.print_exc()
+        sys.exit(1)
+
 # Matplotlib Qt backend
 os.environ.setdefault("QT_API", "pyside6")
 
