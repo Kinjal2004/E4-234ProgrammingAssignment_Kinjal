@@ -28,3 +28,13 @@ jobs:
         with:
           name: NRLFSolver
           path: dist/NRLFSolver.exe
+            - name: Smoke test exe
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\MyApp.exe -PassThru -RedirectStandardOutput out.txt -RedirectStandardError err.txt
+          Start-Sleep -Seconds 20
+          Write-Host "---- stdout ----"; Get-Content out.txt -ErrorAction SilentlyContinue
+          Write-Host "---- stderr ----"; Get-Content err.txt -ErrorAction SilentlyContinue
+          if ($p.HasExited) { Write-Error "Exited early with code $($p.ExitCode)"; exit 1 }
+          Write-Host "Still running after 20s, startup OK"
+          Stop-Process $p
